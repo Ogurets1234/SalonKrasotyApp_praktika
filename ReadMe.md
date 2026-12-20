@@ -30,9 +30,25 @@
    - удаление (`DeleteProduct`) с проверкой наличия продаж (товар с продажами удалить нельзя; связи с рекомендуемыми товарами разрываются).
 4. **Групповое изменение стоимости** выбранных товаров (`CostChangeFrm`).
 5. **Рекомендуемые товары** (`AttachedProductFrm`, `AddEditAttachedFrm`).
-6. **Продажи товара** (`ProductSalesFrm`, `AddEditSaleFrm`) — просмотр и CRUD операций.
+6. **Продажи товара** (`ProductSalesFrm`, `AddEditSaleFrm`) — просмотр и CRUD-операции.
 7. **Постраничный показ данных:** 20 товаров на странице, 4 кнопки навигации, стрелки «влево/вправо».
 8. **Окрашивание неактивных товаров** серым цветом (`IsActive`).
+
+---
+
+## База данных
+
+Скрипты развёртывания базы данных `BeautySalonDB` находятся в папке **`Database`**.
+
+### Порядок запуска скриптов (строго по очереди):
+
+1. **`0_create.sql`** — создание базы данных `BeautySalonDB`;
+2. **`1_tables.sql`** — создание таблиц (`Product`, `Manufacturer`, `ProductSale`, `AttachedProduct`);
+3. **`2_test_data.sql`** — заполнение базы тестовыми данными.
+
+> Скрипты выполнять в SQL Server Management Studio (SSMS) по порядку: `0_create` → `1_tables` → `2_test_data`.
+
+После развёртывания БД проверьте строку подключения в `App.config` / `Program.cs` (контекст `Program.db`).
 
 ---
 
@@ -40,6 +56,11 @@
 
 ```text
 SalonKrasotyApp_praktika/
+├── Database/                 # Скрипты базы данных BeautySalonDB
+│   ├── 0_create.sql          # Создание базы данных
+│   ├── 1_tables.sql          # Создание таблиц
+│   ├── 2_test_data.sql       # Тестовые данные
+│   └── README                # Инструкция по запуску скриптов
 ├── SalonKrasotyApp/          # Проект 1: DataGridView + коллекция
 │   ├── ModelEF/              # Модель Entity Framework (BeautySalonDB.edmx)
 │   ├── MainFrm.cs            # Основная форма (поиск, сортировка, пагинация)
@@ -52,4 +73,5 @@ SalonKrasotyApp_praktika/
 ├── SalonKrasotyApp_2/        # Проект 2: UserControls
 │   ├── ProductUserCtrl.cs    # Пользовательский элемент управления (карточка товара)
 │   └── ...
-└── .gitignore                # Исключает bin/, obj/, .vs/, пользовательские файлы
+├── .gitignore                # Исключает bin/, obj/, .vs/, пользовательские файлы
+└── ReadMe.md                 # Описание проекта
